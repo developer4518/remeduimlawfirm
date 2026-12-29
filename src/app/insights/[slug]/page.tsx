@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { articles } from "@/lib/content";
+import { PageHero, TextLink, ContactBand } from "@/components/ui";
+import { Reveal } from "@/components/reveal";
+export function generateStaticParams() {
+  return articles.map(({ slug }) => ({ slug }));
+}
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = articles.find((a) => a.slug === slug);
+  return { title: article?.title || "Insight", description: article?.excerpt };
+}
+export default async function Article({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const index = articles.findIndex((a) => a.slug === slug);
+  const article = articles[index];
+  if (!article) notFound();
+  return (
+    <>
+      <PageHero
+        eyebrow={article.category}
+        title={article.title}
+        description={article.excerpt}
+        variant={index + 40}
+      />
+      <section className="section container article-layout">
+        <aside>
+          <p className="eyebrow">READING NOTE</p>
+          <p>{article.readTime}</p>
+          <p>
+            Sample editorial
+            <br />
+            Awaiting firm approval
+          </p>
+          <TextLink href="/insights">All insights</TextLink>
+        </aside>
+        <article className="article-body">
+          <p className="lead">{article.excerpt}</p>
+          {article.sections.map((section) => (
+            <Reveal key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.body}</p>
+            </Reveal>
+          ))}
+          <div className="notice">
+            <strong>For general awareness only</strong>
+            <p>
+              This sample article is not legal advice and does not address a
+              specific matter. Please seek advice appropriate to your
+              circumstances. Content requires the firm’s review before
+              publication.
+            </p>
+          </div>
+        </article>
+      </section>
+      <ContactBand />
+    </>
+  );
+}
