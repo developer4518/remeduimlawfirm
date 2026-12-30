@@ -1373,7 +1373,11 @@ html {
   font-size: 14px;
 }
 .practice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+}
+.practice-grid > * {
+  min-width: 0;
 }
 .practice-card {
   padding: 30px;
@@ -1404,6 +1408,108 @@ html {
 }
 .practice-introduction .lead {
   color: #666;
+}
+.practice-guide > p:not(.eyebrow),
+.guide-section > p:not(.eyebrow) {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 32px 10px;
+  padding-block: 22px;
+  border-block: 1px solid #e2ded8;
+}
+.guide-toc a {
+  padding: 7px 12px;
+  border: 1px solid #e2ded8;
+  border-radius: 5px;
+  background: #faf8f5;
+  font-size: 12px;
+}
+.guide-toc a:hover {
+  border-color: #c4551b;
+  color: #a34415;
+}
+.guide-section {
+  margin-top: 52px;
+}
+.guide-section h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+}
+.guide-section .eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  margin-bottom: 15px;
+}
+.guide-matter {
+  padding-block: 24px;
+  border-bottom: 1px solid #e2ded8;
+}
+.guide-matter h3,
+.practice-guide .service-process-step h3 {
+  font-size: 25px;
+}
+.guide-matter p,
+.practice-guide .service-process-step p {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.guide-documents {
+  padding: 28px;
+  border: 1px solid #e8dfd7;
+  border-radius: 10px;
+  background: #faf7f3;
+}
+.guide-documents .topic-list {
+  margin-bottom: 0;
+}
+.guide-documents .topic-list li {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.guide-section > .editorial-note {
+  font-size: 12px;
+}
+.guide-faqs {
+  margin-top: 26px;
+}
+.guide-faqs summary {
+  justify-content: space-between;
+  gap: 16px;
+}
+.guide-faqs summary svg,
+.guide-references svg {
+  flex-shrink: 0;
+}
+.guide-faqs details > p {
+  padding-left: 0;
+}
+.guide-references ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+}
+.guide-references li + li {
+  margin-top: 16px;
+}
+.guide-references a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #a34415;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detail-aside .button {
+  width: 100%;
+  white-space: normal;
 }
 .service-process-step > span {
   color: #b74c16;
@@ -2316,16 +2422,37 @@ footer {
     font-size: 8px;
   }
   .practice-card h3 {
-    font-size: 25px;
+    font-size: clamp(17px, 3vw, 22px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   .practice-card p {
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.65;
   }
   .practice-card {
-    padding: 25px;
+    padding: 18px 14px;
   }
   .practice-grid {
-    gap: 17px;
+    gap: 12px;
+  }
+  .practice-card .card-top {
+    margin-bottom: 20px;
+  }
+  .practice-card .card-link {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .practice-card .card-link svg {
+    width: 14px;
+    flex-shrink: 0;
+  }
+  .guide-documents {
+    padding: 22px 18px;
+  }
+  .guide-section {
+    margin-top: 40px;
   }
   .faq-list summary {
     font-size: 14px;

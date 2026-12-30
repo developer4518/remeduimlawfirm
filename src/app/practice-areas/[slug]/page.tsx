@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import Link from "next/link";
 import { services, firm } from "@/lib/content";
-import { PageHero, ButtonLink, ContactBand } from "@/components/ui";
-import { Reveal } from "@/components/reveal";
+import { PageHero, ContactBand } from "@/components/ui";
+import { AppointmentButton } from "@/components/appointment-dialog";
+import { practiceGuides } from "@/lib/practice-guides";
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
 }
@@ -28,7 +29,8 @@ export default async function ServicePage({
   const { slug } = await params;
   const index = services.findIndex((s) => s.slug === slug);
   const service = services[index];
-  if (!service) notFound();
+  const guide = practiceGuides[slug];
+  if (!service || !guide) notFound();
   return (
     <>
       <PageHero
@@ -49,73 +51,131 @@ export default async function ServicePage({
         }
       />
       <section className="section container detail-grid">
-        <Reveal>
-          <p className="eyebrow">A STARTING POINT</p>
-          <h2>
-            Understanding
-            <br />
-            <em>your matter.</em>
-          </h2>
+        <article className="practice-guide">
+          <p className="eyebrow">UNDERSTANDING YOUR MATTER</p>
+          <h2>An informed starting point.</h2>
           <p className="lead">{service.introduction}</p>
-          {service.reference && (
-            <p>
-              <a
-                className="text-link"
-                href={service.reference.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {service.reference.title}
-                <ArrowRight size={17} />
-              </a>
+          <p>{guide.overview}</p>
+          <nav className="guide-toc" aria-label="Practice area contents">
+            <a href="#matters">Matters to discuss</a>
+            <a href="#documents">Documents to prepare</a>
+            <a href="#legal-framework">Legal framework</a>
+            <a href="#process">The process</a>
+            <a href="#practice-faqs">FAQs</a>
+            <a href="#references">Reference reading</a>
+          </nav>
+
+          <section className="guide-section" id="matters">
+            <p className="eyebrow">THE QUESTIONS BEHIND THE ENQUIRY</p>
+            <h2>Matters to discuss.</h2>
+            {guide.matters.map((matter) => (
+              <div className="guide-matter" key={matter.title}>
+                <h3>{matter.title}</h3>
+                <p>{matter.description}</p>
+              </div>
+            ))}
+          </section>
+
+          <section className="guide-section guide-documents" id="documents">
+            <p className="eyebrow">BEFORE WE SPEAK</p>
+            <h2>Documents to prepare.</h2>
+            <ul className="topic-list">
+              {guide.documents.map((document) => (
+                <li key={document}>
+                  <Check size={17} />
+                  <span>{document}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="editorial-note">
+              Keep originals safe. Confirm a suitable way to share documents
+              with the firm before sending sensitive material.
             </p>
-          )}
-          <h3 className="subheading">Subjects for an initial discussion</h3>
-          <p className="service-scope-note">
-            These topics introduce the practice area. The work to be undertaken
-            in your matter is discussed and agreed individually.
-          </p>
-          <ul className="topic-list">
-            {service.topics.map((topic) => (
-              <li key={topic}>
-                <Check size={17} />
-                {topic}
-              </li>
-            ))}
-          </ul>
-          <p>
-            The appropriate course depends on the facts and applicable
-            requirements. Scope, availability and professional terms should be
-            confirmed directly with the firm.
-          </p>
-          <div className="service-process">
-            <p className="eyebrow">HOW A MATTER BEGINS</p>
-            {[
-              ["Prepare the background", service.preparation],
-              ["Discuss the context", service.review],
-              [
-                "Agree the next step",
-                "Following an initial review, discuss the scope, professional terms and proposed next steps with the firm. Any applicable process and timing depend on the particular matter; no result or timeframe is assured.",
-              ],
-            ].map(([title, text], step) => (
-              <Reveal key={title}>
-                <div className="service-process-step">
-                  <span>0{step + 1}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
+          </section>
+
+          <section className="guide-section" id="legal-framework">
+            <p className="eyebrow">CONTEXT AND CONSIDERATIONS</p>
+            <h2>The legal framework.</h2>
+            <p>{guide.framework}</p>
+          </section>
+
+          <section className="guide-section" id="process">
+            <p className="eyebrow">FROM THE FIRST DISCUSSION</p>
+            <h2>How a matter may progress.</h2>
+            {guide.stages.map((stage, step) => (
+              <div className="service-process-step" key={stage.title}>
+                <span>0{step + 1}</span>
+                <div>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.description}</p>
                 </div>
-              </Reveal>
+              </div>
             ))}
-          </div>
-        </Reveal>
+          </section>
+
+          <section className="guide-section" id="practice-faqs">
+            <p className="eyebrow">A LITTLE MORE CLARITY</p>
+            <h2>Frequently asked questions.</h2>
+            <div className="faq-list guide-faqs">
+              {guide.faqs.map((faq) => (
+                <details key={faq.question}>
+                  <summary>
+                    {faq.question}
+                    <Plus size={18} aria-hidden="true" />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="guide-section guide-references" id="references">
+            <p className="eyebrow">OFFICIAL RESOURCES</p>
+            <h2>Reference reading.</h2>
+            <ul>
+              {guide.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {source.title}
+                    <ArrowRight size={17} />
+                  </a>
+                </li>
+              ))}
+              {service.reference && (
+                <li>
+                  <a
+                    href={service.reference.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {service.reference.title}
+                    <ArrowRight size={17} />
+                  </a>
+                </li>
+              )}
+            </ul>
+            <p className="editorial-note">
+              General information, checked on 30 December 2026. The provisions,
+              procedure and scope relevant to your matter require an individual
+              review; no result or timeframe is assured.
+            </p>
+          </section>
+        </article>
         <aside className="detail-aside">
-          <h3>Begin with a conversation.</h3>
+          <h3>Begin with a free consultation.</h3>
           <p>
-            Call to discuss your enquiry and the proposed scope of assistance.
+            Discuss your enquiry, the available records and a suitable next step
+            with the firm.
           </p>
-          <ButtonLink href={firm.telephone}>{firm.phone}</ButtonLink>
+          <AppointmentButton />
+          <a href={firm.telephone}>
+            {firm.phone}
+            <ArrowRight size={16} />
+          </a>
           <h4>Explore other areas</h4>
           {services
             .filter((s) => service.related.includes(s.slug))
