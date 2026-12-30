@@ -4,7 +4,7 @@ import { TeamSection } from "@/components/editorial-sections";
 export const metadata: Metadata = {
   title: "Our Legal Team",
   description:
-    "Meet Sagar Jain, Samson Honey, Aman Kumar, Tiya Singh and Vivek Yadav at Remedium Law Firm, Delhi.",
+    "Meet Manoj Kumar Jain (Sagar), Samson Honey, Aman Kumar, Tiya Singh and Vivek Yadav at Remedium Law Firm, Delhi.",
 };
 export default function Team() {
   return (

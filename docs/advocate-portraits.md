@@ -4,7 +4,7 @@ User-supplied photographs were edited with the built-in `image_gen` tool into a 
 
 | Advocate | Role | Final asset |
 | --- | --- | --- |
-| Sagar Jain | Owner & Advocate | `public/images/advocates/sagar-jain.png` |
+| Manoj Kumar Jain (Sagar) | Owner & Advocate | `public/images/advocates/sagar-jain.png` |
 | Samson Honey | Senior Associate Advocate | `public/images/advocates/samson-honey.png` |
 | Aman Kumar | Associate Advocate | `public/images/advocates/aman-kumar.png` |
 | Tiya Singh | Associate Advocate | `public/images/advocates/tiya-singh.png` |

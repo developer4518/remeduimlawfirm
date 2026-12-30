@@ -16,7 +16,7 @@ export const firm = {
 
 export const advocates = [
   {
-    name: "Sagar Jain",
+    name: "Manoj Kumar Jain (Sagar)",
     role: "Owner & Advocate",
     image: "/images/advocates/sagar-jain.png",
   },

@@ -110,9 +110,9 @@ export function TeamSection({ full = false }: { full?: boolean }) {
             perspective.
           </h2>
           <p>
-            Meet the advocates at Remedium Law Firm, led by Sagar Jain. A shared
-            commitment to listening carefully and understanding your
-            circumstances.
+            Meet the advocates at Remedium Law Firm, led by Manoj Kumar Jain
+            (Sagar). A shared commitment to listening carefully and
+            understanding your circumstances.
           </p>
           <ButtonLink href={full ? "/contact" : "/our-team"}>
             {full ? "Contact the firm" : "Meet the legal team"}
