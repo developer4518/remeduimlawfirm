@@ -34,7 +34,7 @@ export default function Contact() {
           <div className="address-block">
             <MapPin size={23} strokeWidth={1.3} />
             <div>
-              <h3>Visit the chamber</h3>
+              <h3>Visit the office</h3>
               <address>
                 <a href={firm.maps} target="_blank" rel="noopener noreferrer">
                   {firm.address}
@@ -64,7 +64,7 @@ export default function Contact() {
             <span className="map-pin">
               <MapPin size={30} />
             </span>
-            <span className="map-place">PATIALA HOUSE COURTS</span>
+            <span className="map-place">GAGAN VIHAR</span>
             <span className="map-caption">
               Illustrative location artwork · Not a navigation map
             </span>
@@ -72,13 +72,13 @@ export default function Contact() {
           <div className="location-card-bottom">
             <div>
               <span className="eyebrow">FIND US</span>
-              <h3>Chamber No. 708</h3>
+              <h3>Gagan Vihar, Delhi</h3>
             </div>
             <a
               href={firm.maps}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open chamber location in Google Maps"
+              aria-label="Open office location in Google Maps"
             >
               <ArrowUpRight size={24} />
             </a>

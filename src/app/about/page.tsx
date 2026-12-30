@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, ContactBand } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { FirmIntroduction, ValuesStrip } from "@/components/editorial-sections";
+import { firm } from "@/lib/content";
 export const metadata: Metadata = {
   title: "About the Firm",
   description:
@@ -29,8 +30,7 @@ export default function About() {
         </Reveal>
         <Reveal className="intro-copy">
           <p className="lead">
-            Remedium Law Firm is based at Chamber No. 708, Patiala House Courts,
-            Delhi.
+            Remedium Law Firm is based at {firm.address}.
           </p>
           <p>
             This website introduces the firm and provides a starting point for

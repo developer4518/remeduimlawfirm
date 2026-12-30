@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { advocates, firm } from "../src/lib/content";
 
-test("approved team portraits, roles and chamber replace the placeholders", async ({
+test("team portraits and roles render with the basement office address and map", async ({
   page,
 }) => {
   test.setTimeout(60000);
@@ -44,7 +44,7 @@ test("approved team portraits, roles and chamber replace the placeholders", asyn
   await expect(page.locator("main address")).toHaveText(firm.address);
   await expect(page.locator("footer")).toContainText(firm.address);
   expect(await page.locator("body").innerText()).not.toMatch(
-    /Gagan Vihar|316 Basement|Krishna Nagar/,
+    /Patiala House Courts|Chamber No\. 708/,
   );
   await expect(page.locator("main address a")).toHaveAttribute(
     "href",
