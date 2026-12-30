@@ -9,6 +9,9 @@ export const firm = {
   address:
     "316 Basement, near DAV Public School, Gagan Vihar, Krishna Nagar, Delhi, 110051",
   maps: "https://maps.google.com/maps?ftid=0x45aa2b8bd58d041f:0x30b96bb9cd84137f",
+  chamberAddress: "Chamber No. 708, Patiala House Courts, Delhi",
+  chamberMaps:
+    "https://maps.google.com/maps?q=Chamber+708+Patiala+House+Courts+Delhi",
 };
 
 export const advocates = [

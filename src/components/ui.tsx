@@ -237,6 +237,10 @@ export function Footer() {
             <MapPin size={17} />
             <span>{firm.address}</span>
           </a>
+          <a href={firm.chamberMaps} target="_blank" rel="noopener noreferrer">
+            <MapPin size={17} />
+            <span>{firm.chamberAddress}</span>
+          </a>
           <a
             href={firm.maps}
             target="_blank"

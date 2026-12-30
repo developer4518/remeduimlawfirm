@@ -13,11 +13,9 @@ test("team portraits and roles render with the basement office address and map",
     await page.goto(path);
     await expect(page.locator(".reference-profile")).toHaveCount(5);
     for (const advocate of advocates) {
-      const card = page
-        .locator(".reference-profile")
-        .filter({
-          has: page.getByRole("heading", { name: advocate.name, exact: true }),
-        });
+      const card = page.locator(".reference-profile").filter({
+        has: page.getByRole("heading", { name: advocate.name, exact: true }),
+      });
       await expect(
         card.getByText(advocate.role, { exact: true }),
       ).toBeVisible();
@@ -41,13 +39,18 @@ test("team portraits and roles render with the basement office address and map",
     }
   }
   await page.goto("/contact");
-  await expect(page.locator("main address")).toHaveText(firm.address);
+  await expect(page.locator("main address")).toHaveText([
+    firm.address,
+    firm.chamberAddress,
+  ]);
   await expect(page.locator("footer")).toContainText(firm.address);
-  expect(await page.locator("body").innerText()).not.toMatch(
-    /Patiala House Courts|Chamber No\. 708/,
-  );
-  await expect(page.locator("main address a")).toHaveAttribute(
+  await expect(page.locator("footer")).toContainText(firm.chamberAddress);
+  await expect(page.locator("main address a").first()).toHaveAttribute(
     "href",
     firm.maps,
+  );
+  await expect(page.locator("main address a").nth(1)).toHaveAttribute(
+    "href",
+    firm.chamberMaps,
   );
 });

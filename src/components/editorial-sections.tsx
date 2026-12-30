@@ -319,6 +319,18 @@ export function ContactPanel() {
               </a>
             </address>
           </div>
+          <div className="reference-contact-address">
+            <MapPin size={22} />
+            <address>
+              <a
+                href={firm.chamberMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {firm.chamberAddress}
+              </a>
+            </address>
+          </div>
           <ButtonLink href="/contact">Contact information</ButtonLink>
           <p className="editorial-note">
             Please call ahead before visiting. An enquiry does not establish an

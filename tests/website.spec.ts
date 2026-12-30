@@ -109,7 +109,7 @@ test("mobile navigation, native accordion and direct contact options work", asyn
     page.locator('main a[href="tel:+918750005591"]').first(),
   ).toBeVisible();
   const maps = page.locator('main a[href^="https://maps.google.com"]');
-  expect(await maps.count()).toBe(3);
+  expect(await maps.count()).toBe(4);
   await expect(page.getByRole("form")).toHaveCount(0);
   await page.screenshot({
     path: "test-results/contact-mobile.png",

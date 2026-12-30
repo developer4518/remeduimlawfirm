@@ -55,6 +55,21 @@ export default function Contact() {
               </a>
             </div>
           </div>
+          <div className="address-block">
+            <MapPin size={23} strokeWidth={1.3} />
+            <div>
+              <h3>Chamber</h3>
+              <address>
+                <a
+                  href={firm.chamberMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {firm.chamberAddress}
+                </a>
+              </address>
+            </div>
+          </div>
           <p className="editorial-note">
             Please call ahead to confirm availability before visiting.
           </p>
