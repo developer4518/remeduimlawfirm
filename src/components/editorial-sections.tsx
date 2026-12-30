@@ -7,6 +7,7 @@ import {
   Plus,
   Phone,
   MapPin,
+  Mail,
 } from "lucide-react";
 import { services, firm, faqs, advocates } from "@/lib/content";
 import { Reveal } from "./reveal";
@@ -305,6 +306,10 @@ export function ContactPanel() {
             <Phone size={21} />
             <span>{firm.phone}</span>
             <ArrowUpRight size={21} />
+          </a>
+          <a className="contact-email" href={`mailto:${firm.email}`}>
+            <Mail size={20} />
+            <span>{firm.email}</span>
           </a>
           <div className="reference-contact-address">
             <MapPin size={22} />

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Children, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { firm, services, articles } from "@/lib/content";
 import { ServiceIcon } from "./icons";
 import { Reveal } from "./reveal";
@@ -228,6 +228,10 @@ export function Footer() {
           <a href={firm.telephone}>
             <Phone size={15} />
             {firm.phone}
+          </a>
+          <a className="contact-email" href={`mailto:${firm.email}`}>
+            <Mail size={17} />
+            <span>{firm.email}</span>
           </a>
           <a href={firm.maps} target="_blank" rel="noopener noreferrer">
             <MapPin size={17} />

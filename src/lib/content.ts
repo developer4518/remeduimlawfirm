@@ -5,6 +5,7 @@ export const firm = {
   phone: "+91 87500 05591",
   telephone: "tel:+918750005591",
   whatsapp: "918750005591",
+  email: "info@remediumlawfirn.in",
   address:
     "316 Basement, near DAV Public School, Gagan Vihar, Krishna Nagar, Delhi, 110051",
   maps: "https://maps.google.com/maps?ftid=0x45aa2b8bd58d041f:0x30b96bb9cd84137f",

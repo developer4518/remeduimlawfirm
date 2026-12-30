@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { firm } from "@/lib/content";
 import { PageHero, ButtonLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
@@ -30,6 +30,10 @@ export default function Contact() {
             <Phone size={24} strokeWidth={1.3} />
             {firm.phone}
             <ArrowUpRight size={23} />
+          </a>
+          <a className="contact-email" href={`mailto:${firm.email}`}>
+            <Mail size={20} />
+            <span>{firm.email}</span>
           </a>
           <div className="address-block">
             <MapPin size={23} strokeWidth={1.3} />
