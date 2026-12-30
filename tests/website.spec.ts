@@ -70,7 +70,7 @@ test("all linked pages render, stay within the viewport and expose draft indexin
       });
     }
   }
-  expect(paths.size).toBe(24);
+  expect(paths.size).toBe(services.length + articles.length + 9);
   expect(errors).toEqual([]);
   expect((await request.get("/robots.txt")).status()).toBe(200);
   expect(await (await request.get("/robots.txt")).text()).toContain(

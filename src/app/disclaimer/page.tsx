@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, PolicyArticle } from "@/components/ui";
+import { services } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Disclaimer",
   description:
@@ -38,9 +39,9 @@ export default function Disclaimer() {
         </p>
         <h2>Draft content and placeholders</h2>
         <p>
-          The firm has confirmed the 12 listed practice areas. Detailed
-          descriptions remain editable for review. Team names, roles and
-          photographs have been supplied by the firm. Sample articles, firm
+          The firm has confirmed the {services.length} listed practice areas.
+          Detailed descriptions remain editable for review. Team names, roles
+          and photographs have been supplied by the firm. Sample articles, firm
           descriptions and policy text require review and approval before
           publication.
         </p>

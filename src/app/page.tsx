@@ -15,7 +15,7 @@ import {
   FAQSection,
   ContactPanel,
 } from "@/components/editorial-sections";
-import { firm } from "@/lib/content";
+import { firm, services } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
         <div className="reference-hero-shade" />
         <div className="reference-hero-facts">
           <div>
-            <span className="hero-fact-number">12</span>
+            <span className="hero-fact-number">{services.length}</span>
             <p>Practice areas</p>
           </div>
           <div>

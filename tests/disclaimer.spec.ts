@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { services } from "../src/lib/content";
 
 test("disclaimer blocks entry, traps focus and persists acceptance in the tab", async ({
   page,
@@ -100,7 +101,7 @@ test("confirmed services and the recreated logo are shown", async ({
 }) => {
   await page.goto("/practice-areas");
   await page.getByRole("button", { name: "Accept", exact: true }).click();
-  await expect(page.locator(".practice-card")).toHaveCount(12);
+  await expect(page.locator(".practice-card")).toHaveCount(services.length);
   await expect(
     page.getByRole("heading", {
       name: "Legal Drafting & Documentation",
@@ -131,4 +132,20 @@ test("confirmed services and the recreated logo are shown", async ({
   await expect(
     page.getByText("Proposed service", { exact: false }),
   ).toHaveCount(0);
+  await page.goto("/practice-areas/negotiable-instruments-act");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Negotiable Instruments Act",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Negotiable instruments — reference reading (PDF)",
+    }),
+  ).toHaveAttribute(
+    "href",
+    "https://cdnbbsr.s3waas.gov.in/s3ec05740a02d0786a4239a62076f650cd/uploads/2023/11/2023111188.pdf",
+  );
 });

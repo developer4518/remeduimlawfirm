@@ -1,4 +1,4 @@
-// The firm confirmed these 12 practice areas in the project brief.
+// Practice areas confirmed by the firm in the project brief and subsequent updates.
 // Introductions and discussion topics remain editable for editorial review.
 // Topics describe the subject area; they do not claim separately verified specialisms.
 type PracticeArea = {
@@ -11,6 +11,7 @@ type PracticeArea = {
   preparation: string;
   review: string;
   related: string[];
+  reference?: { title: string; url: string };
 };
 
 export const services: PracticeArea[] = [
@@ -261,5 +262,28 @@ export const services: PracticeArea[] = [
       "property-real-estate",
       "civil-litigation",
     ],
+  },
+  {
+    slug: "negotiable-instruments-act",
+    title: "Negotiable Instruments Act",
+    icon: "file",
+    description:
+      "Assistance with cheque dishonour and disputes involving negotiable instruments.",
+    introduction:
+      "The Negotiable Instruments Act, 1881 concerns cheques, promissory notes and bills of exchange. Remedium Law Firm provides assistance with enquiries in this practice area, including cheque dishonour matters. An initial discussion considers the transaction, the available records and the current stage of the matter.",
+    topics: [
+      "Cheque dishonour and payment-related disputes",
+      "Promissory notes, bills of exchange and supporting records",
+      "Notices, correspondence and existing court documents",
+    ],
+    preparation:
+      "Keep the cheque or instrument, bank return memo, transaction records, correspondence and any notices or court papers together. Prepare a timeline of the relevant events.",
+    review:
+      "The firm considers the records, the circumstances of the transaction and any existing proceedings before discussing the proposed scope and next steps.",
+    related: ["civil-litigation", "corporate-commercial", "legal-drafting"],
+    reference: {
+      title: "Negotiable instruments — reference reading (PDF)",
+      url: "https://cdnbbsr.s3waas.gov.in/s3ec05740a02d0786a4239a62076f650cd/uploads/2023/11/2023111188.pdf",
+    },
   },
 ];

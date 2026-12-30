@@ -57,6 +57,19 @@ export default async function ServicePage({
             <em>your matter.</em>
           </h2>
           <p className="lead">{service.introduction}</p>
+          {service.reference && (
+            <p>
+              <a
+                className="text-link"
+                href={service.reference.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {service.reference.title}
+                <ArrowRight size={17} />
+              </a>
+            </p>
+          )}
           <h3 className="subheading">Subjects for an initial discussion</h3>
           <p className="service-scope-note">
             These topics introduce the practice area. The work to be undertaken

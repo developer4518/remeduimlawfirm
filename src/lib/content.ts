@@ -1,4 +1,6 @@
-// The 12 practice areas are confirmed by the firm; editorial copy remains editable.
+import { services } from "./practice-areas";
+
+// Practice areas are confirmed by the firm; editorial copy remains editable.
 // Do not add unverified advocate identities, credentials, outcomes, or claims.
 export const firm = {
   name: "Remedium Law Firm",
@@ -17,7 +19,7 @@ export const firm = {
 export const advocates = [
   {
     name: "Manoj Jain (Sagar)",
-    role: "Owner & Advocate",
+    role: "Founder & Advocate",
     image: "/images/advocates/sagar-jain.png",
   },
   {
@@ -49,7 +51,7 @@ export const disclaimer = {
     "Accessing this website does not form an advocate–client relationship. Laws vary by jurisdiction and change frequently; we do not guarantee the accuracy or completeness of the information. Any reliance on the content is at your own risk. By using this site, you agree that Remedium Law Firm is not responsible for any loss or damage arising from your use of the site.",
   ],
 };
-export { services } from "./practice-areas";
+export { services };
 export const articles = [
   {
     slug: "preparing-for-your-first-legal-consultation",
@@ -150,7 +152,7 @@ export const faqs = [
   ],
   [
     "Are all listed practice areas confirmed services?",
-    "Yes. Remedium Law Firm has confirmed all 12 practice areas listed on this website. The scope, availability and terms for a particular matter should be discussed directly with the firm.",
+    `Yes. Remedium Law Firm has confirmed all ${services.length} practice areas listed on this website. The scope, availability and terms for a particular matter should be discussed directly with the firm.`,
   ],
 ];
 export const nav = [

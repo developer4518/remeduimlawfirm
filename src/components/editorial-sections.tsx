@@ -174,7 +174,7 @@ export function PracticeShowcase() {
           </h2>
         </div>
         <TextLink href="/practice-areas">
-          Explore all 12 practice areas
+          Explore all {services.length} practice areas
         </TextLink>
       </Reveal>
       <div className="reference-practice-grid">

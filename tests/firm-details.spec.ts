@@ -12,6 +12,9 @@ test("team portraits and roles render with the basement office address and map",
   for (const path of ["/", "/our-team"]) {
     await page.goto(path);
     await expect(page.locator(".reference-profile")).toHaveCount(5);
+    await expect(page.locator(".reference-profile").first()).toContainText(
+      "Founder & Advocate",
+    );
     for (const advocate of advocates) {
       const card = page.locator(".reference-profile").filter({
         has: page.getByRole("heading", { name: advocate.name, exact: true }),
