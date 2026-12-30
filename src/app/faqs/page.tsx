@@ -14,7 +14,7 @@ export default function FAQs() {
         eyebrow="FREQUENTLY ASKED QUESTIONS"
         title="A few questions. A clearer starting point."
         description="Practical information to help you prepare for a conversation with the firm."
-        variant={6}
+        imageSrc="/images/reading-room.png"
       />
       <section className="section container faq-layout">
         <div>

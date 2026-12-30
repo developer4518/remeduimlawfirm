@@ -29,7 +29,9 @@ test("all linked pages render, stay within the viewport and expose draft indexin
     links.forEach((link) => {
       if (!link.includes("#")) paths.add(link);
     });
-    for (const width of [1440, 768, 390, 360]) {
+    for (const width of [
+      320, 360, 390, 480, 640, 768, 820, 960, 1024, 1100, 1280, 1440, 1920,
+    ]) {
       await page.setViewportSize({ width, height: 900 });
       expect(
         await page.evaluate(
@@ -37,6 +39,20 @@ test("all linked pages render, stay within the viewport and expose draft indexin
         ),
         `${path} at ${width}px`,
       ).toBe(true);
+      if (path === "/") {
+        const title = await page.locator(".reference-hero-title").boundingBox();
+        const card = await page.locator(".reference-hero-card").boundingBox();
+        const overlaps =
+          title &&
+          card &&
+          title.x < card.x + card.width &&
+          title.x + title.width > card.x &&
+          title.y < card.y + card.height &&
+          title.y + title.height > card.y;
+        expect(overlaps, `Home heading and booking card at ${width}px`).toBe(
+          false,
+        );
+      }
     }
     if (path === "/") {
       await page.locator("img").evaluateAll(async (images) => {
@@ -89,23 +105,30 @@ test("mobile navigation, native accordion and direct contact options work", asyn
   await page.keyboard.press("Enter");
   await expect(page.locator("details").first()).toHaveAttribute("open", "");
   await page.goto("/contact");
-  await expect(page.locator('main a[href="tel:+918750005591"]')).toBeVisible();
+  await expect(
+    page.locator('main a[href="tel:+918750005591"]').first(),
+  ).toBeVisible();
   const maps = page.locator('main a[href^="https://maps.google.com"]');
   expect(await maps.count()).toBe(3);
-  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.getByRole("form")).toHaveCount(0);
   await page.screenshot({
     path: "test-results/contact-mobile.png",
     fullPage: true,
   });
 });
 
-test("desktop renders 3D and reduced motion retains static artwork", async ({
+test("home retains 3D artwork and inner pages use readable photographic heroes", async ({
   page,
 }) => {
   test.setTimeout(60000);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(page.locator(".reference-hero-title")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".reference-hero-title h1")).toHaveCSS(
+    "color",
+    "rgb(255, 255, 255)",
+  );
   await expect(page.locator("canvas")).toBeVisible({ timeout: 20000 });
   await expect(page.locator(".architecture-fallback")).toHaveCSS(
     "opacity",
@@ -146,10 +169,21 @@ test("desktop renders 3D and reduced motion retains static artwork", async ({
     ...articles.map((a) => `/insights/${a.slug}`),
   ]) {
     await page.goto(path);
-    await expect(page.locator("canvas"), path).toBeVisible();
-    await expect(page.locator(".architecture-fallback"), path).toHaveCSS(
-      "opacity",
-      "0",
+    const heroImage = page.locator(".page-hero-image");
+    await expect(heroImage, path).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          heroImage.evaluate((image: HTMLImageElement) => image.naturalWidth),
+        { message: `Hero photograph loads on ${path}` },
+      )
+      .toBeGreaterThan(0);
+    expect(await heroImage.getAttribute("src"), path).not.toContain(
+      "lady-justice",
+    );
+    await expect(page.locator(".page-hero h1"), path).toHaveCSS(
+      "color",
+      "rgb(255, 255, 255)",
     );
   }
   expect(errors).toEqual([]);

@@ -3,6 +3,7 @@ import { Navigation } from "@/components/navigation";
 import { DisclaimerGate } from "@/components/disclaimer-gate";
 import { Footer } from "@/components/ui";
 import { siteUrl } from "@/lib/content";
+import { AppointmentProvider } from "@/components/appointment-dialog";
 import "./globals.css";
 import "./reference-theme.css";
 export const metadata: Metadata = {
@@ -29,14 +30,16 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <DisclaimerGate>
-          <a className="skip-link" href="#main">
-            Skip to content
-          </a>
-          <Navigation />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
+          <AppointmentProvider>
+            <a className="skip-link" href="#main">
+              Skip to content
+            </a>
+            <Navigation />
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </AppointmentProvider>
         </DisclaimerGate>
       </body>
     </html>

@@ -4,12 +4,11 @@ import {
   ArrowUpRight,
   Scale,
   MessagesSquare,
-  UserRound,
   Plus,
   Phone,
   MapPin,
 } from "lucide-react";
-import { services, firm, faqs } from "@/lib/content";
+import { services, firm, faqs, advocates } from "@/lib/content";
 import { Reveal } from "./reveal";
 import { ButtonLink, TextLink } from "./ui";
 
@@ -110,37 +109,35 @@ export function TeamSection({ full = false }: { full?: boolean }) {
             perspective.
           </h2>
           <p>
-            Advocate profiles will be published once verified details and
-            photographs are provided by the firm.
+            Meet the advocates at Remedium Law Firm, led by Sagar Jain. A shared
+            commitment to listening carefully and understanding your
+            circumstances.
           </p>
           <ButtonLink href={full ? "/contact" : "/our-team"}>
             {full ? "Contact the firm" : "Meet the legal team"}
           </ButtonLink>
         </Reveal>
-        {Array.from({ length: full ? 5 : 2 }, (_, i) => (
-          <Reveal key={i} delay={(i % 3) * 0.06}>
+        {advocates.map((advocate, i) => (
+          <Reveal key={advocate.name} delay={(i % 3) * 0.06}>
             <article className="reference-profile">
-              <div className={`reference-profile-portrait portrait-${i % 3}`}>
-                <UserRound size={98} strokeWidth={0.6} />
-                <span>PHOTOGRAPH AWAITING VERIFICATION</span>
+              <div className="reference-profile-portrait">
+                <Image
+                  src={advocate.image}
+                  alt={`${advocate.name}, ${advocate.role}`}
+                  fill
+                  sizes="(max-width: 420px) 90vw, (max-width: 767px) 45vw, 30vw"
+                />
               </div>
               <div className="reference-profile-label">
                 <div>
-                  <h3>Advocate profile {String(i + 1).padStart(2, "0")}</h3>
-                  <p>Details awaiting firm approval</p>
+                  <h3>{advocate.name}</h3>
+                  <p>{advocate.role}</p>
                 </div>
-                <span>
-                  <ArrowUpRight size={23} />
-                </span>
               </div>
             </article>
           </Reveal>
         ))}
       </div>
-      <p className="container reference-team-note">
-        Profile layout placeholders. Names, roles and credentials will be added
-        after verification.
-      </p>
     </section>
   );
 }

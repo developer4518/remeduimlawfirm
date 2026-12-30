@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { firm, services, articles } from "@/lib/content";
 import { ServiceIcon } from "./icons";
 import { Reveal } from "./reveal";
-import { Visual } from "./visual";
 export function PolicyArticle({ children }: { children: ReactNode }) {
   return (
     <article className="section container policy-body">
@@ -49,28 +48,43 @@ export function PageHero({
   eyebrow,
   title,
   description,
-  variant = 1,
+  imageSrc,
+  actionHref = "/contact",
+  actionLabel = "Speak with the firm",
 }: {
   eyebrow: string;
   title: string;
   description: string;
-  variant?: number;
+  imageSrc: string;
+  actionHref?: string;
+  actionLabel?: string;
 }) {
   return (
     <section className="page-hero">
+      <Image
+        className="page-hero-image"
+        src={imageSrc}
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+      />
+      <div className="page-hero-shade" aria-hidden="true" />
       <div className="container page-hero-grid">
-        <Reveal>
+        <div className="page-hero-copy">
           <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p className="hero-description">{description}</p>
-        </Reveal>
-        <Visual variant={variant} />
+          <ButtonLink href={actionHref} light>
+            {actionLabel}
+          </ButtonLink>
+        </div>
       </div>
-      <div className="container breadcrumb">
+      <nav className="container breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
-        <span>{eyebrow}</span>
-      </div>
+        <span aria-current="page">{eyebrow}</span>
+      </nav>
     </section>
   );
 }

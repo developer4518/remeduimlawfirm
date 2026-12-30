@@ -30,7 +30,13 @@ export default async function Article({
         eyebrow={article.category}
         title={article.title}
         description={article.excerpt}
-        variant={index + 40}
+        imageSrc={
+          [
+            "/images/legal-desk.png",
+            "/images/reading-room.png",
+            "/images/confidential-documents.png",
+          ][index]
+        }
       />
       <section className="section container article-layout">
         <aside>

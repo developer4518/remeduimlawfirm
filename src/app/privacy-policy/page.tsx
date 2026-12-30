@@ -13,7 +13,7 @@ export default function Privacy() {
         eyebrow="PRIVACY POLICY"
         title="Your information deserves care."
         description="Draft privacy information. This page must be reviewed and completed before the website is published."
-        variant={10}
+        imageSrc="/images/confidential-documents.png"
       />
       <PolicyArticle>
         <div className="notice">
@@ -26,9 +26,9 @@ export default function Privacy() {
         </div>
         <h2>About this website</h2>
         <p>
-          This website introduces Remedium Law Firm. It has no enquiry form,
-          user account system or configured analytics integration. Telephone and
-          external map links are provided as direct contact options.
+          This website introduces Remedium Law Firm and includes an appointment
+          request form. It has no user account system or configured analytics
+          integration. Telephone and external map links are also provided.
         </p>
         <h2>Technical information</h2>
         <p>
@@ -39,15 +39,22 @@ export default function Privacy() {
         </p>
         <h2>Information shared with the firm</h2>
         <p>
+          The appointment form prepares a WhatsApp message containing your name,
+          mobile number, preferred date and time, and any brief enquiry you
+          choose to include. Submitting opens WhatsApp; you must send the
+          message there to share your request with the firm. The form does not
+          store your details on this website or submit them to a website server.
+        </p>
+        <p>
           If you call the firm or share information through a separately agreed
           channel, ask how that information will be handled. Please do not send
           sensitive information before confirming the appropriate process.
         </p>
         <h2>External services</h2>
         <p>
-          Google Maps links open an external website. That service handles
-          information under its own terms and privacy practices. No interactive
-          third-party map is embedded in this website.
+          WhatsApp appointment requests and Google Maps links open external
+          services, which handle information under their own terms and privacy
+          practices. No interactive third-party map is embedded in this website.
         </p>
         <h2>Cookies and local storage</h2>
         <p>

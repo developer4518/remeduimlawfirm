@@ -4,6 +4,8 @@ import { ButtonLink, TextLink, InsightsGrid } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { Visual } from "@/components/visual";
 import { HeroBackdrop } from "@/components/hero-backdrop";
+import { ConsultationSection } from "@/components/consultation-section";
+import { AppointmentButton } from "@/components/appointment-dialog";
 import {
   FirmIntroduction,
   ValuesStrip,
@@ -22,16 +24,16 @@ export default function Home() {
         <HeroBackdrop />
         <div className="reference-hero-shade" />
         <div className="reference-hero-facts">
-          <Reveal>
+          <div>
             <span className="hero-fact-number">12</span>
             <p>Practice areas</p>
-          </Reveal>
-          <Reveal delay={0.08}>
+          </div>
+          <div>
             <span className="hero-fact-place">Delhi</span>
             <p>Based in India</p>
-          </Reveal>
+          </div>
         </div>
-        <Reveal className="reference-hero-aside">
+        <div className="reference-hero-aside">
           <p>
             Every legal question has a context. Start with a conversation, a
             clear understanding and a considered next step.
@@ -41,8 +43,8 @@ export default function Home() {
             {firm.phone}
             <ArrowUpRight size={16} />
           </Link>
-        </Reveal>
-        <Reveal className="reference-hero-title">
+        </div>
+        <div className="reference-hero-title">
           <p className="eyebrow">REMEDIUM LAW FIRM</p>
           <h1>
             A clear perspective.
@@ -53,28 +55,26 @@ export default function Home() {
           <ButtonLink href="/contact" light>
             Speak with the firm
           </ButtonLink>
-        </Reveal>
-        <Reveal className="reference-hero-card">
+        </div>
+        <div className="reference-hero-card">
           <div className="hero-card-copy">
-            <span className="hero-card-eyebrow">A STARTING POINT</span>
-            <h2>
-              Thoughtful
-              <br />
-              counsel.
-            </h2>
-            <Link href="/practice-areas">
-              Explore our practice areas <ArrowUpRight size={17} />
-            </Link>
+            <span className="hero-card-eyebrow">INITIAL CONSULTATION</span>
+            <h2>Free</h2>
+            <p className="hero-card-consultation">
+              An initial legal conversation.
+            </p>
+            <AppointmentButton className="hero-booking-button" />
           </div>
           <div className="hero-card-sculpture">
             <Visual variant={3} />
           </div>
-        </Reveal>
+        </div>
         <a className="reference-scroll" href="#introduction">
           <ArrowDown size={15} />
           Scroll to discover
         </a>
       </section>
+      <ConsultationSection />
       <FirmIntroduction />
       <ValuesStrip />
       <TeamSection />

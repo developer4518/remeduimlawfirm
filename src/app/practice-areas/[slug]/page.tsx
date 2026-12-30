@@ -35,7 +35,18 @@ export default async function ServicePage({
         eyebrow="PRACTICE AREA"
         title={service.title}
         description={service.description}
-        variant={index + 20}
+        imageSrc={
+          [
+            "corporate",
+            "commercial",
+            "banking",
+            "tax",
+            "property",
+            "real-estate",
+          ].some((subject) => slug.includes(subject))
+            ? "/images/legal-desk.png"
+            : "/images/courthouse.png"
+        }
       />
       <section className="section container detail-grid">
         <Reveal>

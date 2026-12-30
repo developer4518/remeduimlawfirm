@@ -12,7 +12,7 @@ export default function Insights() {
         eyebrow="INSIGHTS"
         title="Understanding starts with a little perspective."
         description="Notes on preparation, documentation and approaching everyday legal questions with care."
-        variant={5}
+        imageSrc="/images/legal-desk.png"
       />
       <section className="section container">
         <div className="listing-heading">

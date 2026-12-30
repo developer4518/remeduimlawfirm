@@ -4,10 +4,38 @@ export const firm = {
   name: "Remedium Law Firm",
   phone: "+91 87500 05591",
   telephone: "tel:+918750005591",
-  address:
-    "316 Basement, near DAV Public School, Gagan Vihar, Krishna Nagar, Delhi, 110051",
-  maps: "https://maps.google.com/maps?ftid=0x45aa2b8bd58d041f:0x30b96bb9cd84137f",
+  whatsapp: "918750005591",
+  address: "Chamber No. 708, Patiala House Courts, Delhi",
+  maps: "https://maps.google.com/maps?q=Chamber+708+Patiala+House+Courts+Delhi",
 };
+
+export const advocates = [
+  {
+    name: "Sagar Jain",
+    role: "Owner & Advocate",
+    image: "/images/advocates/sagar-jain.png",
+  },
+  {
+    name: "Samson Honey",
+    role: "Senior Associate Advocate",
+    image: "/images/advocates/samson-honey.png",
+  },
+  {
+    name: "Aman Kumar",
+    role: "Associate Advocate",
+    image: "/images/advocates/aman-kumar.png",
+  },
+  {
+    name: "Tiya Singh",
+    role: "Associate Advocate",
+    image: "/images/advocates/tiya-singh.png",
+  },
+  {
+    name: "Vivek Yadav",
+    role: "Associate Advocate",
+    image: "/images/advocates/vivek-yadav.png",
+  },
+];
 // Entry notice supplied by the user; retain for the firm’s publication review.
 export const disclaimer = {
   title: "Disclaimer",
@@ -105,7 +133,7 @@ export const faqs = [
   ],
   [
     "How are professional fees agreed?",
-    "Please discuss fees, the proposed scope of work and engagement terms directly with the firm. No fee schedule is published on this website.",
+    "The initial consultation is free. Fees, the scope of any further legal work and engagement terms are discussed and agreed separately with the firm.",
   ],
   [
     "Does contacting the firm create an advocate–client relationship?",

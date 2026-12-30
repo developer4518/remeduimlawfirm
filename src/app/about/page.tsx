@@ -14,7 +14,7 @@ export default function About() {
         eyebrow="THE FIRM"
         title="A principled perspective. A human approach."
         description="Understanding the matter starts with understanding the person behind it."
-        variant={1}
+        imageSrc="/images/law-library.png"
       />
       <FirmIntroduction />
       <ValuesStrip />
@@ -29,7 +29,8 @@ export default function About() {
         </Reveal>
         <Reveal className="intro-copy">
           <p className="lead">
-            Remedium Law Firm is based in Gagan Vihar, Delhi.
+            Remedium Law Firm is based at Chamber No. 708, Patiala House Courts,
+            Delhi.
           </p>
           <p>
             This website introduces the firm and provides a starting point for

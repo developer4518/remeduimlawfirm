@@ -4,7 +4,7 @@ import { TeamSection } from "@/components/editorial-sections";
 export const metadata: Metadata = {
   title: "Our Legal Team",
   description:
-    "Our advocate profile section is awaiting verified information from Remedium Law Firm.",
+    "Meet Sagar Jain, Samson Honey, Aman Kumar, Tiya Singh and Vivek Yadav at Remedium Law Firm, Delhi.",
 };
 export default function Team() {
   return (
@@ -13,7 +13,7 @@ export default function Team() {
         eyebrow="OUR LEGAL TEAM"
         title="The people behind the perspective."
         description="Professional profiles, presented with the care and accuracy they deserve."
-        variant={4}
+        imageSrc="/images/team-chambers.png"
       />
       <TeamSection full />
       <ContactBand />

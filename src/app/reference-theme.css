@@ -42,6 +42,23 @@ em {
 .container {
   width: min(1230px, calc(100% - 112px));
 }
+.container > *,
+.detail-grid > *,
+.article-layout > *,
+.contact-grid > *,
+.consultation-section > * {
+  min-width: 0;
+}
+p,
+address,
+.policy-body a,
+.article-body a {
+  overflow-wrap: anywhere;
+}
+.detail-aside,
+.article-layout > aside {
+  top: 148px;
+}
 .section {
   padding-block: 95px;
 }
@@ -101,22 +118,345 @@ em {
 }
 
 /* The same navigation sits over the full-bleed home artwork. */
+.hero-card-consultation {
+  font-size: 11px;
+  color: #555;
+  margin-bottom: 12px;
+}
+.consultation-section {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  margin-block: 80px;
+  overflow: hidden;
+  border: 1px solid #e5ded7;
+  border-radius: 20px;
+  background: #f7f5f2;
+}
+.consultation-image {
+  position: relative;
+  min-height: 560px;
+  background: #111;
+}
+.consultation-image img {
+  object-fit: cover;
+  object-position: 70% center;
+  filter: grayscale(1);
+}
+.consultation-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #000d, transparent 65%);
+}
+.consultation-image-caption {
+  position: absolute;
+  z-index: 1;
+  left: 36px;
+  right: 28px;
+  bottom: 36px;
+  color: #fff;
+}
+.consultation-image-caption p {
+  margin-top: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.25;
+}
+.consultation-copy {
+  padding: clamp(28px, 4vw, 56px);
+}
+.consultation-copy .eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  margin-bottom: 16px;
+}
+.consultation-copy h2 {
+  font-size: clamp(32px, 3.4vw, 46px);
+}
+.consultation-description {
+  margin-top: 20px;
+  color: #555;
+  font-size: 14px;
+}
+.consultation-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding-block: 24px;
+  margin-top: 22px;
+  border-block: 1px solid #ded7d0;
+}
+.consultation-price > span {
+  color: #a83e09;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.consultation-price strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.consultation-price p {
+  color: #666;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.consultation-inclusions {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin-block: 24px;
+  list-style: none;
+  font-size: 13px;
+}
+.consultation-inclusions li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.consultation-inclusions svg {
+  color: #a83e09;
+  flex-shrink: 0;
+}
+.consultation-scope {
+  color: #666;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 17px;
+}
+.consultation-booking-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #555;
+}
+.consultation-booking {
+  grid-column: 1 / -1;
+  background: #fff;
+  border-top: 1px solid #e5ded7;
+  padding: 40px clamp(24px, 4vw, 56px);
+}
+.consultation-booking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.consultation-booking-heading .eyebrow {
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+.consultation-booking-heading h3 {
+  font-size: 32px;
+}
+.consultation-booking-heading > p {
+  max-width: 330px;
+  color: #666;
+  font-size: 13px;
+}
+.appointment-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.appointment-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  font-size: 13px;
+}
+.appointment-fields input,
+.appointment-fields textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d9d2cb;
+  border-radius: 6px;
+  background: #faf9f7;
+  color: #111;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 16px;
+}
+.appointment-fields input:focus-visible,
+.appointment-fields textarea:focus-visible {
+  outline: 2px solid #a83e09;
+  outline-offset: 2px;
+}
+.appointment-fields textarea {
+  resize: vertical;
+}
+.appointment-enquiry {
+  grid-column: 1 / -1;
+}
+.appointment-submit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 26px;
+}
+.appointment-submit .button {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.appointment-submit > p {
+  color: #666;
+  font-size: 11px;
+  max-width: 390px;
+}
+.appointment-dialog {
+  width: min(720px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #e5ded7;
+  border-radius: 20px;
+  background: #fff;
+  color: #111;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 28px 100px #0005;
+}
+.appointment-dialog::backdrop {
+  background: #0009;
+  backdrop-filter: blur(5px);
+}
+.appointment-dialog-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e5ded7;
+  background: #fff;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+.appointment-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e5ded7;
+  border-radius: 50%;
+  background: #f7f5f2;
+  color: #111;
+  cursor: pointer;
+}
+.appointment-close:hover {
+  background: #eae4dd;
+}
+.appointment-dialog .consultation-booking {
+  padding: 28px 32px;
+  border-top: 0;
+}
+.appointment-dialog .consultation-booking-heading {
+  display: block;
+  margin-bottom: 24px;
+}
+.appointment-dialog .consultation-booking-heading > p {
+  max-width: none;
+  margin-top: 12px;
+}
+.appointment-dialog .appointment-submit {
+  display: block;
+}
+.appointment-dialog .appointment-submit .button {
+  width: 100%;
+}
+.appointment-dialog .appointment-submit > p {
+  max-width: none;
+  margin-top: 14px;
+}
+@media (max-width: 767px) {
+  .consultation-section {
+    grid-template-columns: 1fr;
+    margin-block: 48px;
+    border-radius: 16px;
+  }
+  .consultation-image {
+    min-height: 300px;
+  }
+  .consultation-image-caption {
+    left: 24px;
+    bottom: 24px;
+  }
+  .consultation-copy {
+    padding: 30px 24px;
+  }
+  .consultation-copy .button {
+    font-size: 13px;
+  }
+  .consultation-price > span {
+    font-size: 56px;
+  }
+  .consultation-booking-heading,
+  .appointment-submit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .appointment-fields {
+    grid-template-columns: 1fr;
+  }
+  .appointment-submit .button {
+    width: 100%;
+    font-size: 12px;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .appointment-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 16px;
+  }
+  .appointment-dialog .consultation-booking {
+    padding: 24px 20px;
+  }
+}
+
+/* Keep the navigation visible while scrolling. */
+html {
+  scroll-padding-top: 148px;
+  scrollbar-gutter: stable;
+}
 .site-header {
   background: #0c0c0c;
   color: #fff;
   border: 0;
   height: 108px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
 }
 .header-home {
-  position: absolute;
+  position: fixed;
   left: 24px;
   right: 24px;
   top: 24px;
   background: transparent;
 }
 .header-inner-page {
-  margin: 24px 24px 0;
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  margin: 0;
+  background: linear-gradient(#0c0c0cbf, #0c0c0c00);
   border-radius: 22px 22px 0 0;
+}
+.site-header.header-scrolled {
+  background: #0c0c0cf5;
+  border-radius: 22px;
+  box-shadow: 0 8px 28px #0003;
 }
 .header-inner {
   width: calc(100% - 88px);
@@ -151,6 +491,9 @@ em {
   background: #dd773c;
 }
 .header-contact {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
   font-size: 13px;
   padding: 11px 18px;
   gap: 16px;
@@ -165,16 +508,34 @@ em {
 }
 .menu-toggle {
   color: white;
+  min-width: 44px;
+  min-height: 44px;
 }
 .mobile-nav {
   inset: 107px 0 auto;
   background: #121212;
   color: #fff;
   border-radius: 0 0 16px 16px;
+  max-height: calc(100dvh - 144px);
+  overflow-y: auto;
 }
 .mobile-nav a {
   border-color: #ffffff20;
   font-size: 14px;
+}
+.mobile-booking-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0;
+  background: transparent;
+  color: #f0ab7d;
+  border: 0;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
 }
 .skip-link {
   color: #111;
@@ -197,6 +558,9 @@ em {
   position: absolute;
   inset: 0;
 }
+.justice-backdrop {
+  z-index: 0;
+}
 .justice-backdrop-image {
   bottom: -90px;
 }
@@ -207,12 +571,15 @@ em {
 .reference-hero-shade {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #0005, transparent 47%, #0003),
-    linear-gradient(0deg, #0005, transparent 45%);
+    linear-gradient(90deg, #000e 0%, #000a 27%, #0002 58%, #0009 100%),
+    linear-gradient(180deg, #0009, transparent 24%),
+    linear-gradient(0deg, #000b, transparent 55%);
 }
 .reference-hero-facts {
+  z-index: 2;
   text-shadow: 0 1px 16px #000;
   position: absolute;
   left: 48px;
@@ -237,6 +604,7 @@ em {
   margin-top: 14px;
 }
 .reference-hero-aside {
+  z-index: 2;
   position: absolute;
   top: 270px;
   right: 42px;
@@ -267,17 +635,19 @@ em {
   margin-bottom: 21px;
 }
 .reference-hero-title h1 {
+  color: #fff;
   font-size: clamp(47px, 4.8vw, 70px);
   line-height: 1.12;
   letter-spacing: -2px;
   max-width: 660px;
-  text-shadow: 0 2px 20px #0002;
+  text-shadow: 0 2px 24px #000b;
 }
 .reference-hero-title .button {
   margin-top: 31px;
   padding: 14px 24px;
 }
 .reference-hero-card {
+  z-index: 2;
   position: absolute;
   right: 46px;
   bottom: 70px;
@@ -302,14 +672,22 @@ em {
   letter-spacing: -1px;
   margin-block: 16px 23px;
 }
-.hero-card-copy > a {
+.hero-card-copy > :is(a, button) {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 10px;
   line-height: 1.6;
 }
-.hero-card-copy > a svg {
+.hero-booking-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hero-card-copy > :is(a, button) svg {
   flex-shrink: 0;
 }
 .hero-card-sculpture {
@@ -336,6 +714,7 @@ em {
 }
 .reference-scroll {
   position: absolute;
+  z-index: 2;
   left: 48px;
   bottom: 31px;
   display: flex;
@@ -445,7 +824,7 @@ em {
   margin-top: 10px;
 }
 
-/* The team uses clearly identified placeholders until approved profiles exist. */
+/* Advocate portraits supplied by the firm, with a consistent editorial treatment. */
 .reference-team {
   background: #0b0b0b;
   color: #fff;
@@ -478,26 +857,20 @@ em {
   background: #252525;
 }
 .reference-profile-portrait {
+  position: relative;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-  padding-bottom: 40px;
-  background: radial-gradient(ellipse at 50% 25%, #5a5551, #1e1e1e 70%);
-  color: #bcb5ae;
+  background: #242424;
 }
-.reference-profile-portrait > span {
-  font-size: 8px;
-  letter-spacing: 1.2px;
-  text-align: center;
+.reference-profile-portrait img {
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1);
 }
-.portrait-1 {
-  background: radial-gradient(ellipse at 70% 10%, #484949, #1a1a1a 70%);
-}
-.portrait-2 {
-  background: radial-gradient(ellipse at 50% 40%, #65574a, #1d1b19 75%);
+.reference-profile-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, #000a);
 }
 .reference-profile-label {
   position: absolute;
@@ -509,7 +882,8 @@ em {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: #ffffff24;
+  background: #101010c9;
+  border-top: 1px solid #ffffff20;
   backdrop-filter: blur(15px);
 }
 .reference-profile-label h3 {
@@ -519,7 +893,7 @@ em {
 }
 .reference-profile-label p {
   color: #e0e0e0;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 6px;
 }
 .reference-profile-label > span {
@@ -890,26 +1264,55 @@ em {
 
 /* The inner pages use the same black, white and terracotta system. */
 .page-hero {
-  margin-inline: 24px;
-  border-radius: 0 0 22px 22px;
-  background: radial-gradient(ellipse at 76% 45%, #333, #0c0c0c 65%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 24px;
+  border-radius: 22px;
+  background: #111;
+  color: #fff;
+}
+.page-hero-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1);
+}
+.page-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #000e 0%, #000b 38%, #0003 75%),
+    linear-gradient(180deg, #000a, transparent 35%, #0009);
+  pointer-events: none;
 }
 .page-hero-grid {
-  min-height: 390px;
-  padding-block: 30px 40px;
-  gap: 50px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 570px;
+  padding-block: 175px 55px;
+}
+.page-hero-copy {
+  width: min(720px, 70%);
+}
+.page-hero-copy .button {
+  margin-top: 28px;
 }
 .page-hero h1 {
+  color: #fff;
   font-size: clamp(40px, 4.2vw, 62px);
   letter-spacing: -1.6px;
+  text-shadow: 0 2px 24px #0009;
 }
 .page-hero .eyebrow {
   color: #f0a77a;
   font-size: 12px;
 }
 .page-hero .hero-description {
-  color: #ccc;
+  color: #f0f0f0;
   font-size: 15px;
+  max-width: 560px;
 }
 .breadcrumb {
   font-size: 10px;
@@ -1503,13 +1906,22 @@ footer {
   .site-header {
     height: 88px;
   }
+  html {
+    scroll-padding-top: 116px;
+  }
+  .site-header.header-scrolled {
+    border-radius: 16px;
+  }
   .header-home {
     left: 12px;
     right: 12px;
     top: 12px;
   }
   .header-inner-page {
-    margin: 12px 12px 0;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    margin: 0;
     border-radius: 16px 16px 0 0;
   }
   .header-inner {
@@ -1536,6 +1948,7 @@ footer {
   .mobile-nav {
     top: 87px;
     padding: 14px 22px;
+    max-height: calc(100dvh - 112px);
   }
   .reference-hero {
     margin: 12px;
@@ -1553,7 +1966,7 @@ footer {
   .reference-hero-shade {
     background:
       linear-gradient(180deg, #000b, transparent 22%),
-      linear-gradient(0deg, #000 2%, #000b 27%, transparent 70%),
+      linear-gradient(0deg, #000 2%, #000e 32%, #0007 57%, transparent 78%),
       linear-gradient(90deg, #0003, transparent);
   }
   .reference-hero-facts {
@@ -1577,7 +1990,7 @@ footer {
   .reference-hero-title {
     left: 24px;
     right: 20px;
-    bottom: 226px;
+    bottom: 250px;
   }
   .reference-hero-title .eyebrow {
     font-size: 9px;
@@ -1612,15 +2025,15 @@ footer {
   .hero-card-copy h2 br {
     display: none;
   }
-  .hero-card-copy > a {
-    font-size: 9px;
+  .hero-card-copy > :is(a, button) {
+    font-size: 12px;
   }
   .hero-card-sculpture,
   .hero-card-sculpture .visual {
     height: 112px;
   }
   .hero-card-eyebrow {
-    font-size: 7px;
+    font-size: 8px;
   }
   .hero-card-sculpture .architecture-fallback {
     transform: translate(-50%, -50%) scale(0.31);
@@ -1717,10 +2130,10 @@ footer {
     max-width: 130px;
   }
   .reference-profile-label h3 {
-    font-size: 12px;
+    font-size: 15px;
   }
   .reference-profile-label p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .reference-team-note {
     font-size: 9px;
@@ -1846,12 +2259,24 @@ footer {
     font-size: 13px;
   }
   .page-hero {
-    margin-inline: 12px;
-    border-radius: 0 0 16px 16px;
+    margin: 12px;
+    border-radius: 16px;
   }
   .page-hero-grid {
-    padding-block: 30px 15px;
+    min-height: 570px;
+    padding-block: 150px 35px;
     gap: 0;
+  }
+  .page-hero-copy {
+    width: 100%;
+  }
+  .page-hero-image {
+    object-position: 65% center;
+  }
+  .page-hero-shade {
+    background:
+      linear-gradient(180deg, #000b, #0004 25%, #000c 68%, #000e),
+      linear-gradient(90deg, #0008, #0002);
   }
   .page-hero h1 {
     font-size: 41px;
@@ -1946,7 +2371,7 @@ footer {
     height: 870px;
   }
   .reference-hero-title {
-    bottom: 226px;
+    bottom: 250px;
     left: 21px;
     right: 15px;
   }
@@ -2006,6 +2431,22 @@ footer {
   }
   .reference-statement-copy .text-link {
     font-size: 11px;
+  }
+}
+@media (min-width: 768px) and (max-width: 960px) {
+  .reference-hero-title {
+    right: 32px;
+    bottom: 300px;
+  }
+  .reference-hero-facts {
+    top: 135px;
+  }
+  .reference-hero-aside {
+    display: none;
+  }
+  .reference-hero-card {
+    bottom: 55px;
+    width: 315px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

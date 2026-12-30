@@ -12,7 +12,7 @@ export default function Disclaimer() {
         eyebrow="DISCLAIMER"
         title="Information with the right context."
         description="Please read the following information when using this website."
-        variant={11}
+        imageSrc="/images/legal-writing.png"
       />
       <PolicyArticle>
         <div className="notice">
@@ -39,9 +39,10 @@ export default function Disclaimer() {
         <h2>Draft content and placeholders</h2>
         <p>
           The firm has confirmed the 12 listed practice areas. Detailed
-          descriptions remain editable for review. Team profiles are clearly
-          labelled placeholders. Sample articles, firm descriptions and policy
-          text require review and approval before publication.
+          descriptions remain editable for review. Team names, roles and
+          photographs have been supplied by the firm. Sample articles, firm
+          descriptions and policy text require review and approval before
+          publication.
         </p>
         <h2>No assurance of outcomes</h2>
         <p>

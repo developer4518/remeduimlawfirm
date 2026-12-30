@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, PracticeGrid, ContactBand } from "@/components/ui";
+import { ConsultationSection } from "@/components/consultation-section";
 export const metadata: Metadata = {
   title: "Practice Areas",
   description:
@@ -12,8 +13,9 @@ export default function PracticeAreas() {
         eyebrow="PRACTICE AREAS"
         title="Different matters. A considered approach."
         description="Explore the firm’s areas of legal work, with room to understand your particular circumstances."
-        variant={2}
+        imageSrc="/images/courthouse.png"
       />
+      <ConsultationSection />
       <section className="section container">
         <div className="practice-introduction">
           <p className="eyebrow">OUR LEGAL SERVICES</p>

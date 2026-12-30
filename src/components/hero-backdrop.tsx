@@ -27,7 +27,7 @@ export function HeroBackdrop() {
           src="/images/lady-justice.png"
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
           quality={90}
         />

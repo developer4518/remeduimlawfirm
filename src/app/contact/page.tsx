@@ -5,8 +5,7 @@ import { PageHero, ButtonLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 export const metadata: Metadata = {
   title: "Contact Us",
-  description:
-    "Contact Remedium Law Firm at +91 87500 05591 or find the office at Gagan Vihar, Krishna Nagar, Delhi, 110051.",
+  description: `Contact Remedium Law Firm at ${firm.phone} or visit ${firm.address}.`,
 };
 export default function Contact() {
   return (
@@ -15,7 +14,9 @@ export default function Contact() {
         eyebrow="CONTACT US"
         title="Your next step starts with a conversation."
         description="For enquiries and to arrange a discussion, please contact the firm directly."
-        variant={7}
+        imageSrc="/images/contact-desk.png"
+        actionHref={firm.telephone}
+        actionLabel="Call the firm"
       />
       <section className="section container contact-grid">
         <Reveal>
@@ -33,7 +34,7 @@ export default function Contact() {
           <div className="address-block">
             <MapPin size={23} strokeWidth={1.3} />
             <div>
-              <h3>Visit the office</h3>
+              <h3>Visit the chamber</h3>
               <address>
                 <a href={firm.maps} target="_blank" rel="noopener noreferrer">
                   {firm.address}
@@ -63,7 +64,7 @@ export default function Contact() {
             <span className="map-pin">
               <MapPin size={30} />
             </span>
-            <span className="map-place">GAGAN VIHAR</span>
+            <span className="map-place">PATIALA HOUSE COURTS</span>
             <span className="map-caption">
               Illustrative location artwork · Not a navigation map
             </span>
@@ -71,13 +72,13 @@ export default function Contact() {
           <div className="location-card-bottom">
             <div>
               <span className="eyebrow">FIND US</span>
-              <h3>Gagan Vihar, Delhi</h3>
+              <h3>Chamber No. 708</h3>
             </div>
             <a
               href={firm.maps}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open office location in Google Maps"
+              aria-label="Open chamber location in Google Maps"
             >
               <ArrowUpRight size={24} />
             </a>

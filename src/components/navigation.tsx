@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav } from "@/lib/content";
+import { AppointmentButton } from "./appointment-dialog";
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label="Remedium Law Firm home">
@@ -26,7 +27,14 @@ export function Logo() {
 export function Navigation() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const handler = (event: KeyboardEvent) => {
@@ -40,7 +48,7 @@ export function Navigation() {
   }, [open]);
   return (
     <header
-      className={`site-header ${path === "/" ? "header-home" : "header-inner-page"}`}
+      className={`site-header ${path === "/" ? "header-home" : "header-inner-page"}${scrolled ? " header-scrolled" : ""}`}
     >
       <div className="container header-inner">
         <Logo />
@@ -59,9 +67,9 @@ export function Navigation() {
             </Link>
           ))}
         </nav>
-        <Link href="/contact" className="header-contact">
-          Book a discussion <ArrowUpRight size={17} />
-        </Link>
+        <AppointmentButton className="header-contact">
+          Book a discussion
+        </AppointmentButton>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -94,6 +102,10 @@ export function Navigation() {
             <ArrowUpRight size={16} />
           </Link>
         ))}
+        <AppointmentButton
+          className="mobile-booking-button"
+          onClick={() => setOpen(false)}
+        />
       </nav>
     </header>
   );
