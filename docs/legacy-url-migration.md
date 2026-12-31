@@ -5,9 +5,11 @@
 | Old URL         | Existing destination | Response               |
 | --------------- | -------------------- | ---------------------- |
 | `/contact.html` | `/contact`           | 308 Permanent Redirect |
+| `/team.html`    | `/our-team`          | 308 Permanent Redirect |
 
-The old Contact URL was supplied by the site owner. The destination is implemented
-in `src/app/contact/page.tsx`. `next.config.mjs` uses a relative destination, preserves
+The old Contact and Team URLs were supplied by the site owner. Their destinations
+are implemented in `src/app/contact/page.tsx` and `src/app/our-team/page.tsx`.
+`next.config.mjs` uses relative destinations, preserves
 query parameters, and adds no host or protocol redirect. Existing www/non-www
 hosting rules and `NEXT_PUBLIC_SITE_URL` are unchanged.
 
@@ -55,11 +57,15 @@ There is no wildcard redirect to the homepage or automatic `.html` removal.
 
 ## Validation
 
-Production build and ESLint passed. All 17 Playwright tests reported passing,
-including the four migration checks below and the existing browser regression
-tests. A separate run also reported all four migration tests passing. Both runs
-stalled during Windows runner cleanup after the tests and were interrupted;
-neither run produced a clean process exit.
+After adding the Team mapping, the production build and ESLint passed. All six
+redirect tests passed against the fresh production build, with a clean process
+exit. These tests cover both the Contact and Team mappings. The server was started
+separately on port 3111 and reused by Playwright to avoid the Windows server
+cleanup stall observed during the earlier Contact migration.
+
+The earlier full browser regression run reported all 17 tests passing, but stalled
+during runner cleanup and was interrupted. That full suite was not rerun for the
+Team mapping; the current six redirect tests check every content route directly.
 
 Run `npm run build`, then `npm run test:e2e`. The Playwright configuration starts
 the production Next.js server. `tests/redirects.spec.ts` checks the permanent

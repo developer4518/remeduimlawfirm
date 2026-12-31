@@ -1,36 +1,45 @@
 import { test, expect } from "@playwright/test";
 import { articles, services } from "../src/lib/content";
 
-test("legacy Contact URL permanently redirects in one hop and preserves query parameters", async ({
-  request,
-}) => {
-  for (const query of ["", "?utm_source=google&ref=old-site"]) {
-    const response = await request.get(`/contact.html${query}`, {
-      maxRedirects: 0,
-    });
-    expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe(`/contact${query}`);
+const legacyPages = [
+  { source: "/contact.html", destination: "/contact", title: "Contact Us" },
+  { source: "/team.html", destination: "/our-team", title: "Our Legal Team" },
+];
 
-    const destination = await request.get(response.headers().location, {
-      maxRedirects: 0,
-    });
-    expect(destination.status()).toBe(200);
-    expect(destination.headers().location).toBeUndefined();
-    expect(await destination.text()).toContain("Contact Us");
-  }
-});
+for (const { source, destination: target, title } of legacyPages) {
+  test(`${source} permanently redirects in one hop and preserves query parameters`, async ({
+    request,
+  }) => {
+    for (const query of ["", "?utm_source=google&ref=old-site"]) {
+      const response = await request.get(`${source}${query}`, {
+        maxRedirects: 0,
+      });
+      expect(response.status()).toBe(308);
+      expect(response.headers().location).toBe(`${target}${query}`);
 
-test("Contact redirect stays on the requested host", async ({ request }) => {
-  // Synthetic host headers check application behavior without assuming a production domain.
-  for (const host of ["example.test", "www.example.test"]) {
-    const response = await request.get("/contact.html", {
-      headers: { host },
-      maxRedirects: 0,
-    });
-    expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe("/contact");
-  }
-});
+      const destination = await request.get(response.headers().location, {
+        maxRedirects: 0,
+      });
+      expect(destination.status()).toBe(200);
+      expect(destination.headers().location).toBeUndefined();
+      expect(await destination.text()).toContain(title);
+    }
+  });
+
+  test(`${source} redirect stays on the requested host`, async ({
+    request,
+  }) => {
+    // Synthetic host headers check application behavior without assuming a production domain.
+    for (const host of ["example.test", "www.example.test"]) {
+      const response = await request.get(source, {
+        headers: { host },
+        maxRedirects: 0,
+      });
+      expect(response.status()).toBe(308);
+      expect(response.headers().location).toBe(target);
+    }
+  });
+}
 
 test("unknown URLs remain 404s without redirects", async ({ request }) => {
   for (const path of [
@@ -38,6 +47,8 @@ test("unknown URLs remain 404s without redirects", async ({ request }) => {
     "/missing-page",
     "/nested/contact.html",
     "/contact.html/extra",
+    "/nested/team.html",
+    "/team.html/extra",
     "/practice-areas/unknown-service",
     "/insights/unknown-article",
   ]) {

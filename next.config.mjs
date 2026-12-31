@@ -8,6 +8,11 @@ const nextConfig = {
         destination: "/contact",
         permanent: true,
       },
+      {
+        source: "/team.html",
+        destination: "/our-team",
+        permanent: true,
+      },
     ];
   },
 };
