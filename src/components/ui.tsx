@@ -51,6 +51,8 @@ export function PageHero({
   imageSrc,
   actionHref = "/contact",
   actionLabel = "Speak with the firm",
+  breadcrumbs = [],
+  breadcrumbLabel,
 }: {
   eyebrow: string;
   title: string;
@@ -58,6 +60,8 @@ export function PageHero({
   imageSrc: string;
   actionHref?: string;
   actionLabel?: string;
+  breadcrumbs?: { label: string; href: string }[];
+  breadcrumbLabel?: string;
 }) {
   return (
     <section className="page-hero">
@@ -82,8 +86,14 @@ export function PageHero({
       </div>
       <nav className="container breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
+        {breadcrumbs.map((item) => (
+          <span key={item.href} style={{ display: "contents" }}>
+            <span aria-hidden="true">/</span>
+            <Link href={item.href}>{item.label}</Link>
+          </span>
+        ))}
         <span>/</span>
-        <span aria-current="page">{eyebrow}</span>
+        <span aria-current="page">{breadcrumbLabel || eyebrow}</span>
       </nav>
     </section>
   );

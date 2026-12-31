@@ -16,6 +16,17 @@ import {
   ContactPanel,
 } from "@/components/editorial-sections";
 import { firm, services } from "@/lib/content";
+import { defaultDescription, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Law Firm in Delhi",
+  description: defaultDescription,
+  keywords: [
+    "legal consultation Delhi",
+    ...services.map((service) => `${service.title} Delhi`),
+  ],
+});
 
 export default function Home() {
   return (

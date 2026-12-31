@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { firm } from "@/lib/content";
 import { PageHero, PolicyArticle } from "@/components/ui";
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy-policy",
   title: "Privacy Policy",
   description:
     "Draft privacy information for the Remedium Law Firm website, subject to review before publication.",
-};
+});
 export default function Privacy() {
   return (
     <>

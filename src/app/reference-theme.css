@@ -1335,6 +1335,8 @@ html {
   max-width: 560px;
 }
 .breadcrumb {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   font-size: 10px;
   border-color: #ffffff24;
 }

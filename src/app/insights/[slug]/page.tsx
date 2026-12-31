@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { articles } from "@/lib/content";
 import { PageHero, TextLink, ContactBand } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbData } from "@/components/structured-data";
 export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }));
 }
@@ -13,7 +15,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((a) => a.slug === slug);
-  return { title: article?.title || "Insight", description: article?.excerpt };
+  if (!article) notFound();
+  return pageMetadata({
+    path: `/insights/${article.slug}`,
+    title: article.title,
+    description: article.excerpt,
+    article: true,
+    keywords: ["legal awareness", article.category.toLowerCase()],
+  });
 }
 export default async function Article({
   params,
@@ -26,8 +35,16 @@ export default async function Article({
   if (!article) notFound();
   return (
     <>
+      <BreadcrumbData
+        items={[
+          { name: "Insights", path: "/insights" },
+          { name: article.title, path: `/insights/${article.slug}` },
+        ]}
+      />
       <PageHero
         eyebrow={article.category}
+        breadcrumbs={[{ label: "Insights", href: "/insights" }]}
+        breadcrumbLabel={article.title}
         title={article.title}
         description={article.excerpt}
         imageSrc={

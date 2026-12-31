@@ -4,11 +4,14 @@ import { Reveal } from "@/components/reveal";
 import { FirmIntroduction, ValuesStrip } from "@/components/editorial-sections";
 import { firm } from "@/lib/content";
 import { AwardsSection } from "@/components/awards-section";
-export const metadata: Metadata = {
-  title: "About the Firm",
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "About Our Delhi Law Firm",
   description:
-    "Learn about Remedium Law Firm in Delhi and the principles behind a thoughtful approach to legal enquiries.",
-};
+    "Learn about Remedium Law Firm in Gagan Vihar, Delhi, our approach to legal matters, guiding principles and Manoj Jain (Sagar)'s awards and recognition.",
+  keywords: ["about Remedium Law Firm", "Manoj Jain Sagar advocate"],
+});
 export default function About() {
   return (
     <>

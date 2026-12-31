@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { PageHero, PracticeGrid, ContactBand } from "@/components/ui";
 import { ConsultationSection } from "@/components/consultation-section";
 import { services } from "@/lib/content";
-export const metadata: Metadata = {
-  title: "Practice Areas",
-  description: `Explore the ${services.length} practice areas of Remedium Law Firm, with introductions to each service and direct contact details.`,
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/practice-areas",
+  title: "Legal Services & Practice Areas in Delhi",
+  description: `Explore ${services.length} practice areas at Remedium Law Firm, Delhi, including civil litigation, criminal, family, property, consumer and commercial law.`,
+  keywords: ["legal services Delhi", "Delhi law firm practice areas"],
+});
 export default function PracticeAreas() {
   return (
     <>

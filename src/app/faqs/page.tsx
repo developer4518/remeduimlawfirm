@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 import { faqs } from "@/lib/content";
 import { PageHero, ContactBand, TextLink } from "@/components/ui";
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/faqs",
   title: "Frequently Asked Questions",
   description:
     "Find information about contacting Remedium Law Firm, preparing an enquiry and discussing a professional engagement.",
-};
+  keywords: [
+    "legal consultation FAQs",
+    "preparing for an advocate consultation",
+  ],
+});
 export default function FAQs() {
   return (
     <>

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero, PolicyArticle } from "@/components/ui";
 import { services } from "@/lib/content";
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/disclaimer",
   title: "Disclaimer",
   description:
     "Important information about the general informational purpose and draft status of the Remedium Law Firm website.",
-};
+});
 export default function Disclaimer() {
   return (
     <>

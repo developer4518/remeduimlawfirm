@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import { PageHero, InsightsGrid, ContactBand } from "@/components/ui";
-export const metadata: Metadata = {
-  title: "Insights",
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/insights",
+  title: "Legal Awareness & Insights",
   description:
     "General legal awareness and sample editorial resources from the Remedium Law Firm website.",
-};
+  keywords: [
+    "legal awareness",
+    "legal consultation preparation",
+    "property documents",
+  ],
+});
 export default function Insights() {
   return (
     <>

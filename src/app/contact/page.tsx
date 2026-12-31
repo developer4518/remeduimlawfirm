@@ -3,10 +3,17 @@ import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { firm } from "@/lib/content";
 import { PageHero, ButtonLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: `Contact Remedium Law Firm at ${firm.phone} or visit ${firm.address}.`,
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Us in Gagan Vihar, Delhi",
+  description: `Contact Remedium Law Firm on ${firm.phone}. Find our Gagan Vihar office, directions and chamber at Patiala House Courts, Delhi.`,
+  keywords: [
+    "contact Remedium Law Firm",
+    "advocate Gagan Vihar Delhi",
+    "Patiala House Courts chamber",
+  ],
+});
 export default function Contact() {
   return (
     <>

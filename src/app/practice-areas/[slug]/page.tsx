@@ -6,6 +6,8 @@ import { services, firm } from "@/lib/content";
 import { PageHero, ContactBand } from "@/components/ui";
 import { AppointmentButton } from "@/components/appointment-dialog";
 import { practiceGuides } from "@/lib/practice-guides";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbData } from "@/components/structured-data";
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
 }
@@ -16,10 +18,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
-  return {
-    title: service?.title || "Practice Area",
-    description: service?.description,
-  };
+  if (!service) notFound();
+  return pageMetadata({
+    path: `/practice-areas/${service.slug}`,
+    title: `${service.title} in Delhi`,
+    description: `${service.title} at Remedium Law Firm, Delhi. ${service.description}`,
+    keywords: [
+      `${service.title} Delhi`,
+      `${service.title} advocate`,
+      ...service.topics.slice(0, 2),
+    ],
+  });
 }
 export default async function ServicePage({
   params,
@@ -33,8 +42,16 @@ export default async function ServicePage({
   if (!service || !guide) notFound();
   return (
     <>
+      <BreadcrumbData
+        items={[
+          { name: "Practice Areas", path: "/practice-areas" },
+          { name: service.title, path: `/practice-areas/${service.slug}` },
+        ]}
+      />
       <PageHero
         eyebrow="PRACTICE AREA"
+        breadcrumbs={[{ label: "Practice Areas", href: "/practice-areas" }]}
+        breadcrumbLabel={service.title}
         title={service.title}
         description={service.description}
         imageSrc={

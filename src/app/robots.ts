@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/content";
+import { isIndexingEnabled } from "@/lib/seo";
 export default function robots(): MetadataRoute.Robots {
   const url = siteUrl();
-  const approved = process.env.SITE_LAUNCH_APPROVED === "true";
+  const approved = isIndexingEnabled();
   return {
     rules: {
       userAgent: "*",

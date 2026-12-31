@@ -4,19 +4,23 @@ import { DisclaimerGate } from "@/components/disclaimer-gate";
 import { Footer } from "@/components/ui";
 import { siteUrl } from "@/lib/content";
 import { AppointmentProvider } from "@/components/appointment-dialog";
+import { defaultDescription, isIndexingEnabled, siteKeywords } from "@/lib/seo";
+import { FirmStructuredData } from "@/components/structured-data";
 import "./globals.css";
 import "./reference-theme.css";
 export const metadata: Metadata = {
   metadataBase: siteUrl() ? new URL(siteUrl()!) : undefined,
   title: {
-    default: "Remedium Law Firm | Thoughtful Counsel, Delhi",
+    default: "Law Firm in Delhi | Remedium Law Firm",
     template: "%s | Remedium Law Firm",
   },
-  description:
-    "Learn about Remedium Law Firm in Delhi. Explore the firm’s practice areas and legal awareness resources, or contact the office directly.",
+  description: defaultDescription,
+  keywords: siteKeywords,
+  applicationName: "Remedium Law Firm",
+  category: "Legal services",
   robots: {
-    index: process.env.SITE_LAUNCH_APPROVED === "true",
-    follow: process.env.SITE_LAUNCH_APPROVED === "true",
+    index: isIndexingEnabled(),
+    follow: isIndexingEnabled(),
   },
   icons: {
     icon: "/brand/remedium-emblem.png",
@@ -29,6 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <FirmStructuredData />
         <DisclaimerGate>
           <AppointmentProvider>
             <a className="skip-link" href="#main">

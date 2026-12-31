@@ -163,10 +163,15 @@ export const nav = [
   { href: "/faqs", label: "FAQs" },
 ];
 export function siteUrl() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!configured) return undefined;
+  const configured =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.remediumlawfirm.in";
   try {
     const url = new URL(configured);
+    if (
+      ["remediumlawfirm.in", "www.remediumlawfirm.in"].includes(url.hostname)
+    ) {
+      return "https://www.remediumlawfirm.in";
+    }
     return ["https:", "http:"].includes(url.protocol) ? url.origin : undefined;
   } catch {
     return undefined;

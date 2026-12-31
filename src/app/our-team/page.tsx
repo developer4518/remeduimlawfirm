@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { PageHero, ContactBand } from "@/components/ui";
 import { TeamSection } from "@/components/editorial-sections";
-export const metadata: Metadata = {
-  title: "Our Legal Team",
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata({
+  path: "/our-team",
+  title: "Our Legal Team in Delhi",
   description:
     "Meet Manoj Jain (Sagar), Samson Honey, Aman Kumar, Tiya Singh and Vivek Yadav at Remedium Law Firm, Delhi.",
-};
+  keywords: [
+    "Manoj Jain Sagar",
+    "Samson Honey advocate",
+    "Aman Kumar advocate",
+    "Tiya Singh advocate",
+    "Vivek Yadav advocate",
+  ],
+});
 export default function Team() {
   return (
     <>

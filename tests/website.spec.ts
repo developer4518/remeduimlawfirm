@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { services, articles } from "../src/lib/content";
 
-test("all linked pages render, stay within the viewport and expose draft indexing controls", async ({
+test("all linked pages render, stay within the viewport and match robots indexing controls", async ({
   page,
   request,
 }) => {
@@ -10,6 +10,10 @@ test("all linked pages render, stay within the viewport and expose draft indexin
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const paths = new Set(["/"]);
+  const robots = await (await request.get("/robots.txt")).text();
+  const expectedRobots = robots.includes("Disallow: /")
+    ? "noindex, nofollow"
+    : "index, follow";
   for (const path of paths) {
     const response = await page.goto(path);
     if (path === "/")
@@ -18,7 +22,7 @@ test("all linked pages render, stay within the viewport and expose draft indexin
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
-      "noindex, nofollow",
+      expectedRobots,
     );
     expect(await page.title()).toContain("Remedium Law Firm");
     const links = await page
@@ -73,9 +77,7 @@ test("all linked pages render, stay within the viewport and expose draft indexin
   expect(paths.size).toBe(services.length + articles.length + 9);
   expect(errors).toEqual([]);
   expect((await request.get("/robots.txt")).status()).toBe(200);
-  expect(await (await request.get("/robots.txt")).text()).toContain(
-    "Disallow: /",
-  );
+  expect(robots).toContain("User-Agent: *");
   expect((await request.get("/sitemap.xml")).status()).toBe(200);
   expect((await page.goto("/missing-page"))?.status()).toBe(404);
   await expect(
