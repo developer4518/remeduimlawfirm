@@ -3,6 +3,7 @@ import { PageHero, ContactBand } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { FirmIntroduction, ValuesStrip } from "@/components/editorial-sections";
 import { firm } from "@/lib/content";
+import { AwardsSection } from "@/components/awards-section";
 export const metadata: Metadata = {
   title: "About the Firm",
   description:
@@ -29,9 +30,7 @@ export default function About() {
           </h2>
         </Reveal>
         <Reveal className="intro-copy">
-          <p className="lead">
-            Remedium Law Firm is based at {firm.address}.
-          </p>
+          <p className="lead">Remedium Law Firm is based at {firm.address}.</p>
           <p>
             This website introduces the firm and provides a starting point for
             enquiries. The principles described here express an intended
@@ -81,6 +80,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <AwardsSection />
       <ContactBand />
     </>
   );
